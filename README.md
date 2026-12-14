@@ -1,6 +1,55 @@
 # Arq LF
 
-App para iPhone con LiDAR (Swift + SwiftUI) para arquitectura e interiores: escanea cuartos, saca planos con medidas, captura modelos 3D y mide en realidad aumentada.
+**Escanea un cuarto con el iPhone y obtén su plano con medidas, listo para usar.**
+
+Arq LF es una app para iPhone que usa el sensor LiDAR para medir espacios. Recorres el cuarto con el teléfono y la app dibuja el plano de planta con la medida de cada muro, puerta y ventana, calcula áreas y arma un modelo 3D que se abre en programas de arquitectura. Todo se procesa en el iPhone, sin internet.
+
+**Para quién:** arquitectos, diseñadores de interiores, remodeladores y cualquier persona que necesite medir un espacio sin cinta métrica ni dibujar el plano a mano.
+
+**Qué hace:**
+
+- Saca el plano de un cuarto (o de varios cuartos unidos) con cotas, puertas, ventanas y muebles.
+- Calcula área de piso, perímetro, altura, volumen y metros de muro para pintura.
+- Crea modelos 3D con textura fotográfica de cuartos, objetos y espacios grandes como bodegas o iglesias.
+- Convierte fotos de la galería en un modelo 3D.
+- Mide distancias en realidad aumentada y guarda cada medida con foto.
+- Exporta a PDF, PNG, DXF (AutoCAD), OBJ, PLY, USDZ, CSV y JSON.
+
+<!--
+## Capturas
+
+Agrega aquí 3 o 4 capturas o un GIF corto: el escaneo en curso, el plano con cotas, el modelo 3D con textura y la medición en AR.
+Por ejemplo, guarda las imágenes en docs/capturas/ y quita este comentario:
+
+| Escaneo | Plano | Modelo 3D | Medición |
+| --- | --- | --- | --- |
+| ![Escaneo](docs/capturas/escaneo.png) | ![Plano](docs/capturas/plano.png) | ![Modelo 3D](docs/capturas/modelo-3d.png) | ![Medición](docs/capturas/medicion.png) |
+-->
+
+## Tecnologías
+
+- **Swift y SwiftUI**, iOS 17 o posterior.
+- **RoomPlan** para detectar muros, puertas, ventanas y muebles.
+- **ARKit** (LiDAR, malla 3D y clasificación de superficies), **SceneKit**, **RealityKit** y **ModelIO** para la captura y el visor 3D.
+- **Vision** para no usar a las personas en la textura.
+- **Object Capture** de Apple (`PhotogrammetrySession`) para el modelo 3D a partir de fotos.
+- **XcodeGen**, **GitHub Actions** y **fastlane** para compilar, probar y subir a TestFlight sin una Mac propia.
+
+## Cómo probarla
+
+- **Necesitas** un iPhone con LiDAR (los modelos Pro desde el iPhone 12 Pro) con iOS 17 o posterior. En el simulador la app abre, pero el escaneo no está disponible.
+- **Sin Mac:** cada push compila la app en GitHub Actions. Descarga el IPA sin firmar desde la pestaña *Actions* o instala la versión de TestFlight (ver [Compilación](#compilación)).
+- **Con Mac y Xcode:**
+
+  ```bash
+  brew install xcodegen
+  xcodegen generate
+  open ArqLF.xcodeproj
+  ```
+
+  Elige el esquema **ArqLF**, tu equipo de firma y tu iPhone, y ejecuta con `⌘R`.
+
+---
 
 ## Funciones
 
